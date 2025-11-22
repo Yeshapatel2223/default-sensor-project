@@ -1,36 +1,25 @@
-# इसका उपयोग error की technical details निकालने के लिए किया गया है, जैसे:
-#error कहाँ हुआ,कौन सी file में,कौन सी line number पर
 import sys
+import traceback
 
-#यह function error की पूरी जानकारी निकालने के लिए बनाया गया है
-#error: जो actual error हुई है (जैसे ValueError, ZeroDivisionError आदि)
-#error_details: sys module ताकि error traceback मिल सके
-def error_message_detail(error,error_details:sys):
-  print(error)
-  print(error_details)
-  print(error_details.exc_info) #एक function है जो error की तीन जानकारी देता है:type, value, traceback.
-  _,_,exe_tb= error_details.exc_info() #इसका मतलब है कि हम sys.exc_info() से सिर्फ तीसरा हिस्सा traceback (exe_tb) निकाल रहे हैं।
-  print(exe_tb)
+def error_message_detail(error, error_detail: sys):
+    _, _, exc_tb = traceback.sys.exc_info()
 
-  file_name = exe_tb.tb_frame.f_code.co_filename #यह बताता है कि error कौन सी Python file में हुआ है।
+    if exc_tb is None:
+        # Case: Custom raised errors (no traceback available)
+        file_name = "N/A"
+        line_number = "N/A"
+    else:
+        file_name = exc_tb.tb_frame.f_code.co_filename
+        line_number = exc_tb.tb_lineno
 
-#यह एक formatted string है जो बताती है:
-#File name,Line number,Error message
-#उदाहरण के लिए output ऐसा दिखेगा
-  error_message="error occurred python script name {0} line number [{1}] error mrssage [{2}]".format(
-    file_name,exe_tb.tb_lineno,str(error)
-  )
+    error_message = f"Error in file [{file_name}] at line [{line_number}] → {str(error)}"
+    return error_message
 
-  return error_message
 
 class CustomException(Exception):
-#जब भी कोई error होगी, यह class उस error को error_message_detail() function को भेज देगी ताकि पूरी detail निकाली जा सके।  
-  def __init__(self,error_message,error_details: sys):
-    super().__init__(error_message)
-    self.error_message= error_message_detail(
-      error_message,error_details=error_details
-    )
-#इसका मतलब है — जब भी हम print(e) करेंगे (जहाँ e एक exception object है),
-#तो हमें वही formatted message दिखेगा जो function ने बनाया था।
-  def __str__(self):
-    return self.error_message  
+    def __init__(self, error_message, error_detail: sys):
+        super().__init__(error_message)
+        self.error_message = error_message_detail(error_message, error_detail)
+
+    def __str__(self):
+        return self.error_message

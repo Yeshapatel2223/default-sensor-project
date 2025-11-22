@@ -11,7 +11,7 @@ from src.exception import CustomException #कस्टम exception क्ल�
 from src.logger import logging # project logging setup.
 
 class MainUnits:  #जहाँ file-I/O और serialization के functions rake huae he.
-  def __init__(self) -> None: #constructor। अभी खाली है (pass) — यानी जब MainUnits() बनाते हैं तो कोई initialization नहीं हो रही।
+  def __init__(self): #constructor। अभी खाली है (pass) — यानी जब MainUnits() बनाते हैं तो कोई initialization नहीं हो रही।
     pass
 
   def read_yaml_file(self, filename :str) -> dict:

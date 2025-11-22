@@ -7,7 +7,7 @@ from datetime import datetime
 #सेकण्ड के लिए %S use करें, मिलिसेकंड/माइक्रोसेकंड चाहिए तो %f।
 #यह line एक unique log file name बनाती है,
 #जिसमें current date और time शामिल है।
-LOG_FILE = f"{datetime.now().strftime('%m_%d_%Y_%H_%M_%s')}.log"
+LOG_FILE = f"{datetime.now().strftime('%m_%d_%Y_%H_%M_%S')}.log"
 #यहाँ यह 'logs' नाम का folder बनाकर उसके अंदर log file रखना चाहता है।
 logs_path = os.path.join(os.getcwd(),'logs')
 

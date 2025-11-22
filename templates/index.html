@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wafer Fault Detection</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="card">
+      <h2>Wafer Fault Detection</h2>
+      <p class="subtitle">Upload your CSV file for prediction</p>
+
+      <form action="/predict" method="POST" enctype="multipart/form-data">
+        <label class="upload-box">
+          <input type="file" name="file" accept=".csv" required />
+          <span>📁 Choose CSV File</span>
+        </label>
+
+        <button type="submit" class="btn">Predict</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+
+</html>

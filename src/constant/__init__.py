@@ -14,7 +14,7 @@ MONGO_COLLECTION_NAME = 'waferfault'
 
 #यह उस column का नाम है जिसे predict या classify किया जाएगा।
 #यानी dataset में "quality" नाम का column target variable (output) है।
-TARGET_COLUMN = 'quality'
+TARGET_COLUMN = 'label'
 #इस URL के ज़रिए Python प्रोग्राम MongoDB Cloud से कनेक्ट होगा।
 #यहाँ snshrivas:Snshrivas username और password हैं।
 #imp: यह sensitive information (password) है, इसे public कोड में नहीं रखना चाहिए।
