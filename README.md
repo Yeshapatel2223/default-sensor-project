@@ -71,6 +71,23 @@ project/
 
 ---
 
+## 📊 Streamlit Dashboard
+
+This project includes an interactive dashboard built using Streamlit.
+
+### Dashboard Features
+- Upload CSV file
+- View sensor data
+- Get prediction results (Healthy / Faulty)
+- Summary metrics
+- Bar charts for data visualization
+- Download predictions.csv
+
+### Run the dashboard:
+streamlit run dashboard.py
+
+
+
 ## 🙋‍♀️ Author
 **Yesha Patel**  
 Machine Learning Enthusiast  
